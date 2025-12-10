@@ -1,0 +1,593 @@
+/* Global Reset and Font */
+:root {
+    --primary-color: #00bcd4; /* Vibrant Cyan/Teal for IT/Tech feel */
+    --secondary-color: #4db6ac; /* A lighter accent color */
+    --text-color: #333;
+    --heading-color: #212121;
+    --bg-color: #fff;
+    --border-color: #eee;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f4f4; /* Light gray background for the page */
+    font-family: var(--font-family);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* A4 Portrait Size and Shadow for the CV container */
+.resume-container {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--bg-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.a4-portrait {
+    width: 210mm;
+}
+
+/* --- Header Section --- */
+/* Header Flex Layout for Alignment */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Profile Photo Styling */
+.profile-photo {
+    flex: 0 0 auto;
+    margin-right: 24px;
+}
+
+.profile-photo img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Title Block Styling */
+.title-block {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.title-block h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.title-block p {
+    margin: 8px 0 0 0;
+    font-size: 1.1rem;
+    color: #00bcd4;
+    font-weight: 500;
+}
+
+/* Logo Styling */
+.acd-logo {
+    flex: 0 0 auto;
+    margin-left: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.acd-logo img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Info Icon Styling (optional, for spacing) */
+.info-icon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+.acd-logo {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.acd-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.profile-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(94, 77, 77, 0.08);
+    margin-right: 15px;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.title-block h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--heading-color);
+    line-height: 1;
+}
+
+.title-block p {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--primary-color);
+    margin-top: 5px;
+}
+
+.info-icon {
+    position: absolute;
+    top: 10px;
+    right: 0;
+    color: #999;
+    font-size: 20px;
+}
+
+/* --- Content Grid (Main CV Body) --- */
+.content-grid {
+    display: grid;
+    grid-template-columns: 30% 70%; /* Two columns: 30% for left, 70% for right */
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- Left Column Styling --- */
+.left-column {
+    padding-right: 15px; /* Visual separation from the right column */
+    border-right: 1px solid var(--border-color);
+}
+
+.section {
+    margin-bottom: 22px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.list-simple {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+.list-simple li {
+    margin-bottom: 6px;
+}
+
+.list-simple li::marker {
+    color: var(--primary-color);
+}
+
+.skills-section .list-simple,
+.coursework-section .list-simple {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+}
+
+.left-column .list-simple li {
+    font-size: 13px;
+}
+
+.languages-section .list-simple {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.languages-section .list-simple li {
+    margin: 0;
+}
+
+.left-column h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--heading-color);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Contact List */
+.contact-section ul {
+    list-style: none;
+}
+
+.contact-section ul li {
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-section a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.contact-section a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.contact-section .icon {
+    color: var(--primary-color);
+    width: 20px;
+    flex: 0 0 20px;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.location-item {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Skills Section - Progress Bars */
+.skills-section {
+    margin-bottom: 24px;
+    padding: 16px 0;
+}
+
+.skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.skill-icon {
+    margin-right: 10px;
+    color: #00bcd4;
+    font-size: 1.1em;
+    vertical-align: middle;
+}
+.skill-header {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.progress-bar {
+    background-color: var(--border-color);
+    height: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    background-color: var(--primary-color);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--bg-color);
+    font-size: 10px;
+    font-weight: 600;
+    padding-right: 5px;
+}
+
+/* Education Section */
+.education-section .edu-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.education-section .edu-icon {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+.education-section p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* --- Right Column Styling --- */
+.right-column {
+    padding-left: 15px;
+}
+
+.right-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color); /* Headings use the accent color */
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Profile Section */
+.profile-section p {
+    font-size: 14px;
+}
+
+/* Experience Section */
+.job-item {
+    margin-bottom: 20px;
+}
+
+.job-item h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--heading-color);
+}
+
+.company-name {
+    font-size: 14px;
+    color: var(--primary-color);
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.job-item ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.job-item ul li {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* Emphasize keywords (e.g., numbers) */
+.job-item ul li strong {
+    font-weight: 700;
+}
+
+/* Add a custom bullet point color */
+.job-item ul li::marker {
+    color: var(--primary-color);
+}
+
+/* Ensure the full screen A4 size is maintained for visual clarity */
+@media print {
+    body {
+        background-color: var(--bg-color);
+        padding: 0;
+        margin: 0;
+        display: block;
+    }
+
+    .resume-container {
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+        height: auto;
+        overflow: visible;
+    }
+
+    .content-grid {
+        gap: 20px;
+    }
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+/* Screen responsiveness for clarity */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    .resume-container { padding: 24px; }
+    .content-grid { grid-template-columns: 1fr; gap: 18px; }
+    .header { flex-wrap: wrap; gap: 12px; }
+    .title-block h1 { font-size: 30px; }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 0.3s;
+    background: #fff;
+}
+
+#checkbox {
+    display: none;
+}
+
+.switch {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background-color: rgb(99, 99, 99);
+    border-radius: 50%;
+    z-index: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgb(126, 126, 126);
+    box-shadow: 0px 0px 3px rgb(2, 2, 2) inset;
+    margin: 24px 0 16px 0;
+}
+.switch svg {
+    width: 1.2em;
+}
+.switch svg path {
+    fill: rgb(48, 48, 48);
+}
+#checkbox:checked + .switch {
+    box-shadow: 0px 0px 1px rgb(151, 243, 255) inset,
+        0px 0px 2px rgb(151, 243, 255) inset, 0px 0px 10px rgb(151, 243, 255) inset,
+        0px 0px 40px rgb(151, 243, 255), 0px 0px 100px rgb(151, 243, 255),
+        0px 0px 5px rgb(151, 243, 255);
+    border: 2px solid rgb(255, 255, 255);
+    background-color: rgb(146, 180, 184);
+}
+#checkbox:checked + .switch svg {
+    filter: drop-shadow(0px 0px 5px rgb(151, 243, 255));
+}
+#checkbox:checked + .switch svg path {
+    fill: rgb(255, 255, 255);
+}
+
+/* Dark mode styles */
+body.dark-mode {
+    background: #222;
+}
+
+body.dark-mode .resume-container {
+    background: #23272f;
+    color: #f3f3f3;
+    box-shadow: 0 0 24px #111;
+}
+
+body.dark-mode h1,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode .right-heading {
+    color: #00bcd4;
+}
+
+body.dark-mode .section {
+    background: #23272f;
+    color: #f3f3f3;
+}
+
+body.dark-mode a {
+    color: #80eaff;
+}
+
+body.dark-mode .skills-section,
+body.dark-mode .skills-list li,
+body.dark-mode .skills-list .skill-icon {
+    color: #80eaff;
+}
+
+body.dark-mode .acd-logo img {
+    filter: brightness(0.85) invert(0.9);
+}
+
+/* Add more dark mode overrides as needed for your design */
+.download-btn {
+    display: inline-block;
+    margin: 8px 0 16px 0;
+    padding: 6px 18px;
+    background: #00bcd4;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, color 0.2s;
+}
+
+.download-btn:hover {
+    background: #0097a7;
+    color: #e0f7fa;
+}
+
+/* Screen responsiveness for clarity */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    .resume-container { padding: 24px; }
+    .content-grid { grid-template-columns: 1fr; gap: 18px; }
+    .header { flex-wrap: wrap; gap: 12px; }
+    .title-block h1 { font-size: 30px; }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 0.3s;
+    background: #fff;
+}
+
+#checkbox {
+    display: none;
+}
+
+.switch {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    background-color: rgb(99, 99, 99);
+    border-radius: 50%;
+    z-index: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgb(126, 126, 126);
+    box-shadow: 0px 0px 3px rgb(2, 2, 2) inset;
+    margin: 24px 0 16px 0;
+}
+.switch svg {
+    width: 1.2em;
+}
+.switch svg path {
+    fill: rgb(48, 48, 48);
+}
+#checkbox:checked + .switch {
+    box-shadow: 0px 0px 1px rgb(151, 243, 255) inset,
+        0px 0px 2px rgb(151, 243, 255) inset, 0px 0px 10px rgb(151, 243, 255) inset,
+        0px 0px 40px rgb(151, 243, 255), 0px 0px 100px rgb(151, 243, 255),
+        0px 0px 5px rgb(151, 243, 255);
+    border: 2px solid rgb(255, 255, 255);
+    background-color: rgb(146, 180, 184);
+}
+#checkbox:checked + .switch svg {
+    filter: drop-shadow(0px 0px 5px rgb(151, 243, 255));
+}
+#checkbox:checked + .switch svg path {
+    fill: rgb(255, 255, 255);
+}
